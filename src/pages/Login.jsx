@@ -55,6 +55,10 @@ export default function Login() {
             <p className="mt-0.5 text-footnote text-label-2">Konztrak Mrchd &amp; Cons. Supplies</p>
           </div>
 
+          <p className="rounded-md bg-warning/12 px-3 py-2 text-footnote text-warning-text">
+            Demo with sample data. Sign in as <b>admin</b> or <b>staff</b> with any password. Changes are not saved.
+          </p>
+
           <div className="space-y-1.5">
             <Label htmlFor="account-number">Account number</Label>
             <Input

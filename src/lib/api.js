@@ -6,7 +6,9 @@
 // to be baked in here at build time, which meant a rebuild per address.
 // Dev sets VITE_API_URL in .env.development, because Vite serves on 5173 while uvicorn
 // runs on 8000. `npm run preview` needs no such value — vite.config.js proxies /api.
-const BASE_URL = import.meta.env.VITE_API_URL ?? "";
+import { demoResponse } from "./demoApi";
+
+const BASE_URL =import.meta.env.VITE_API_URL ?? "";
 export const API_BASE_URL = BASE_URL;
 
 function getToken() {
@@ -30,6 +32,11 @@ class ApiError extends Error {
 }
 
 async function request(path, { method = "GET", body, auth = true } = {}) {
+  if (import.meta.env.VITE_DEMO !== "false") {
+    const out = demoResponse(path, method, body);
+    if (out?.error) throw new ApiError(out.error[0], out.error[1]);
+    return out;
+  }
   const headers = { "Content-Type": "application/json" };
   if (auth) {
     const token = getToken();

@@ -13,6 +13,7 @@ export default defineConfig({
       srcDir: "src/sw",
       filename: "sw.js",
       registerType: "autoUpdate",
+      selfDestroying: true, // demo: no service worker, nothing cached or queued
       includeAssets: ["favicon.svg"],
       manifest: {
         name: "CapitaLock",

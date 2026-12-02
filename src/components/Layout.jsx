@@ -230,6 +230,9 @@ export default function Layout() {
 
       <div className="min-w-0 flex-1">
         <OfflineBanner />
+        <p className="bg-warning/12 px-4 py-1.5 text-center text-footnote text-warning-text">
+          Demo with sample data. You can browse everything, but changes are not saved.
+        </p>
         <main
           id="main"
           tabIndex={-1}
