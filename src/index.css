@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Inter, self-hosted (Latin subset). Apple devices fall through to SF via the font stack. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("./assets/fonts/inter-latin-wght.woff2") format("woff2-variations");
+}
+
+/*
+ * Design tokens (docs/design.md §3). Components consume these only.
+ * Solid colors are stored as space-separated RGB channels so Tailwind can apply
+ * alpha (e.g. bg-success/12). Translucent colors are stored whole.
+ */
+:root {
+  color-scheme: light;
+
+  --bg: 242 242 247;
+  --surface: 255 255 255;
+  --surface-raised: 255 255 255;
+  --fill: rgb(120 120 128 / 0.12);
+  --label: 0 0 0;
+  /* 0.76, not iOS's 0.6: 0.6 measures 3.3:1 on the page background, short of WCAG AA (4.5:1) */
+  --label-2: rgb(60 60 67 / 0.76);
+  --label-3: rgb(60 60 67 / 0.3);
+  --separator: rgb(60 60 67 / 0.29);
+  --accent: 0 122 255;
+  --success: 52 199 89;
+  --warning: 255 149 0;
+  --danger: 255 59 48;
+  --frozen: 48 176 199;
+
+  /* Text-safe status colors (AA on the 12% tint and on surfaces); chips and status text use these */
+  --accent-text: 0 88 184;
+  --success-text: 27 110 47;
+  --warning-text: 159 71 0;
+  --danger-text: 196 0 26;
+  --frozen-text: 0 105 127;
+
+  /* Materials (§3.6): nav bar, tab bar, sheets only */
+  --material: rgb(255 255 255 / 0.72);
+  --material-fallback: 255 255 255;
+  --backdrop: rgb(0 0 0 / 0.4);
+  --shadow-popover: 0 8px 30px rgb(0 0 0 / 0.12);
+
+  /* Ambient glow behind the glass, and the glass surfaces themselves */
+  --ambient-1: rgb(0 122 255 / 0.2);
+  --ambient-2: rgb(175 82 222 / 0.14);
+  --ambient-3: rgb(48 176 199 / 0.16);
+  --glass-alpha: 0.64;
+  --glass-edge: rgb(255 255 255 / 0.7);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 30px rgb(31 38 135 / 0.08);
+
+  /* Radius family (§3.3) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* Motion (§3.5) */
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-in-out: ease-in-out;
+  --dur-press: 120ms;
+  --dur-toggle: 200ms;
+  --dur-sheet: 300ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: 0 0 0;
+    --surface: 28 28 30;
+    --surface-raised: 44 44 46;
+    --fill: rgb(120 120 128 / 0.24);
+    --label: 255 255 255;
+    --label-2: rgb(235 235 245 / 0.6);
+    --label-3: rgb(235 235 245 / 0.3);
+    --separator: rgb(84 84 88 / 0.65);
+    --accent: 10 132 255;
+    --success: 48 209 88;
+    --warning: 255 159 10;
+    --danger: 255 69 58;
+    --frozen: 64 200 224;
+    --accent-text: 64 156 255;
+    --success-text: 48 209 88;
+    --warning-text: 255 159 10;
+    --danger-text: 255 105 97;
+    --frozen-text: 64 200 224;
+
+    --material: rgb(28 28 30 / 0.72);
+    --material-fallback: 28 28 30;
+    --shadow-popover: none;
+    --ambient-1: rgb(10 132 255 / 0.28);
+    --ambient-2: rgb(191 90 242 / 0.2);
+    --ambient-3: rgb(64 200 224 / 0.16);
+    --glass-alpha: 0.5;
+    --glass-edge: rgb(255 255 255 / 0.1);
+    --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+  }
+}
+
+/* Manual override from Settings (Light / Dark / System) */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: 0 0 0;
+  --surface: 28 28 30;
+  --surface-raised: 44 44 46;
+  --fill: rgb(120 120 128 / 0.24);
+  --label: 255 255 255;
+  --label-2: rgb(235 235 245 / 0.6);
+  --label-3: rgb(235 235 245 / 0.3);
+  --separator: rgb(84 84 88 / 0.65);
+  --accent: 10 132 255;
+  --success: 48 209 88;
+  --warning: 255 159 10;
+  --danger: 255 69 58;
+  --frozen: 64 200 224;
+  --accent-text: 64 156 255;
+  --success-text: 48 209 88;
+  --warning-text: 255 159 10;
+  --danger-text: 255 105 97;
+  --frozen-text: 64 200 224;
+
+  --material: rgb(28 28 30 / 0.72);
+  --material-fallback: 28 28 30;
+  --shadow-popover: none;
+
+  --ambient-1: rgb(10 132 255 / 0.28);
+  --ambient-2: rgb(191 90 242 / 0.2);
+  --ambient-3: rgb(64 200 224 / 0.16);
+  --glass-alpha: 0.5;
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.4);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    background-color: rgb(var(--bg));
+    background-image:
+      radial-gradient(60rem 38rem at 0% -8%, var(--ambient-1), transparent 62%),
+      radial-gradient(48rem 34rem at 100% 0%, var(--ambient-2), transparent 62%),
+      radial-gradient(52rem 38rem at 50% 108%, var(--ambient-3), transparent 62%);
+    background-attachment: fixed;
+  }
+
+  body {
+    @apply font-sans text-body text-label antialiased;
+    overscroll-behavior: none;
+    font-optical-sizing: auto;
+  }
+
+  /* One focus ring everywhere: 2px accent, 2px offset (§8) */
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
+  }
+
+  /* Tabular numerals on every table cell, price and quantity (§3.2) */
+  td,
+  th,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A number input keeps room for its stepper arrows even when they are not drawn, which
+     pushes a centred value off centre. The quantity boxes are driven by their own +/-
+     buttons, so the native stepper is not wanted. */
+  .no-stepper {
+    appearance: textfield;
+  }
+  .no-stepper::-webkit-outer-spin-button,
+  .no-stepper::-webkit-inner-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+/* Translucent material (§3.6): nav bar, tab bar, sheets, toasts only. Opaque where blur is unsupported. */
+@layer components {
+  .material {
+    background-color: rgb(var(--material-fallback));
+  }
+
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .material {
+      background-color: var(--material);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+    }
+  }
+}
+
+/*
+ * Glass cards: every rounded card/list on a surface becomes frosted glass over the ambient glow,
+ * with a bright inner edge and a soft shadow. Unlayered so it wins over the bg-surface utility.
+ */
+.rounded-lg.bg-surface {
+  background-color: rgb(var(--surface) / var(--glass-alpha));
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-shadow);
+}
+
+/* Bright top edge: light catching the frosted bars */
+.material {
+  box-shadow: inset 0 1px 0 var(--glass-edge);
+}
+
+/* Reduced transparency: frosted surfaces become solid */
+@media (prefers-reduced-transparency: reduce) {
+  .rounded-lg.bg-surface {
+    background-color: rgb(var(--surface));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .material {
+    background-color: rgb(var(--material-fallback));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Reduced motion: drop movement, keep opacity changes (§3.5) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Two things print: a record popup (TransactionDetails with `printable`) and a report
+   (Reports). They need opposite treatment — a popup is portalled to <body>, outside #root,
+   so the app has to be taken away around it, while a report sits inside #root and the chrome
+   around it is hidden with `print:hidden` where that chrome is written. Hence the
+   `body:has(.print-area)` guard: these rules must not fire on a report and hide it. */
+@media print {
+  body:has(.print-area) #root {
+    display: none !important;
+  }
+  body:has(.print-area) * {
+    visibility: hidden;
+  }
+  /* Both halves of the guard are repeated here on purpose: `body:has(...) *` outweighs a bare
+     `.print-area *`, so the popup would stay hidden if this selector were left short. */
+  body:has(.print-area) .print-area,
+  body:has(.print-area) .print-area * {
+    visibility: visible;
+  }
+  /* Either one prints on plain white, whatever the theme. */
+  .print-area,
+  .print-area *,
+  .print-report,
+  .print-report * {
+    color: #000 !important;
+    background: transparent !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+  }
+  .print-area {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+}
